@@ -27,20 +27,15 @@ def client():
        db.drop_all()
 
 
-
-
 def test_home_page(client):
    """Test the home page access and counter increment."""
    response = client.get('/')
    assert b'Docker is Awesome!' in response.data
    assert b'Page reload count: 1' in response.data
 
-
    # Check if counter increments
    second_response = client.get('/')
    assert b'Page reload count: 2' in second_response.data
-
-
 
 
 def test_docker_logo(client):
@@ -50,8 +45,6 @@ def test_docker_logo(client):
    assert response.content_type == 'image/png'
 
 
-
-
 def test_health_check(client):
    """Test the health check endpoint."""
    response = client.get('/health')
@@ -59,15 +52,11 @@ def test_health_check(client):
    assert response.data == b'Healthy'
 
 
-
-
 def test_readiness_check(client):
    """Test the readiness check."""
    with patch('app.time.time', return_value=0):
        response = client.get('/ready')
        assert response.status_code == 503
-
-
 
 
 def test_external_call(client):
