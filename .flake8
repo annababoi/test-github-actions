@@ -1,2 +1,2 @@
 [flake8]
-extend-ignore = E501, W605, E402, E111, E114
+extend-ignore = E501, W605, E402, E111, E114, E303
