@@ -9,7 +9,7 @@ on:
 
 jobs:
   python_ci:
-    runs_on: latest_ubuntu
+    runs-on: latest_ubuntu
 
     steps:
     - uses: actions/checkout@v4
