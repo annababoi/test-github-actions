@@ -1,26 +1,15 @@
-name: CI-run-name
-run-name: ${{ github.actor }} is testing out GitHub Actions
-
-env:
-  GITHUB_ACTIONS: 'test'
+name: python-deployment
+run-name: ${{ github.actor }} - ${{.github.ref_name }}
 
 on:
+  push:
+    branches: ["main"]
   pull_request:
-    types: [opened]
-  workflow_dispatch:
+    branches: ["main"]
 
 jobs:
-  github-task-job:
-    runs-on: ubuntu-latest
+  python_ci:
+    runs_on: latest_ubuntu
 
     steps:
-      - name: Show environment variable
-        run: echo "${{ env.GITHUB_ACTIONS }}"
-
-      - name: Show branch and repository
-        env:
-          BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
-        run: echo "Branch $BRANCH_NAME and repository $GITHUB_REPOSITORY"
-
-      - name: Show event
-        run: echo "Job was triggered by event ${{ github.event_name }}"
+    - uses: actions/checkout@v4
