@@ -53,7 +53,12 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: python-artifacts
-        path: ./src/**/*.py
+        path: |
+          ./src/**/*.py
+          ./src/Dockerfile
+          ./src/requirements.txt
+          ./src/docker-logo.png
+
   
   build-image:
     name: Build and Push Image
