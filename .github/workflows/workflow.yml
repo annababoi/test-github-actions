@@ -53,12 +53,6 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: python-artifacts
-    
-    - name: Upload python artifacts
-      if: github.ref_name == 'main'
-      uses: actions/upload-artifact@v4
-      with:
-        name: python-artifacts
         path: |
           ./src/**/*.py
           ./src/Dockerfile
